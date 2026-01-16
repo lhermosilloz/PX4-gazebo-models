@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="actor_walking_circuit">
+    <!-- Physics configuration -->
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    
+    <!-- Scene settings -->
+    <scene>
+      <grid>false</grid>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- Core systems/plugins -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="libgz-sim-sensors-system.so" name="gz::sim::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
+    <plugin filename="libgz-sim-user-commands-system.so" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="libgz-sim-scene-broadcaster-system.so" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <!-- Directional sunlight -->
+    <light name="sun" type="directional">
+      <pose>0 0 500 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0.001 0.625 -0.78</direction>
+      <diffuse>0.904 0.904 0.904 1</diffuse>
+      <specular>0.271 0.271 0.271 1</specular>
+      <attenuation>
+        <range>2000</range>
+        <linear>0</linear>
+        <constant>1</constant>
+        <quadratic>0</quadratic>
+      </attenuation>
+    </light>
+
+    <!-- This should automatically be downloaded in loading -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/YueqianLiu/models/Nathan Benderson Park</uri>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Walking actor with extended trajectory around the island -->
+    <actor name="actor_walking">
+      <pose>-25 -35 -26.7 0 0 0</pose>
+      <skin>
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walk">
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>true</loop>
+        <delay_start>0.0</delay_start>
+        <auto_start>true</auto_start>
+        <!-- Extended trajectory constrained within the square region -->
+        <!-- Bounds: X: -30 to 120, Y: -300 to -30 -->
+        <trajectory id="0" type="walk">
+          <!-- Starting point: Northwest corner of region -->
+          <waypoint>
+          <time>0</time>
+          <pose>-25 -35 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <!-- Perimeter walk: Top edge (west to east) - walking speed ~2 units/second -->
+          <waypoint>
+          <time>15</time>
+          <pose>0 -35 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>30</time>
+          <pose>30 -35 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>45</time>
+          <pose>60 -35 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>60</time>
+          <pose>90 -35 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>75</time>
+          <pose>115 -35 5.1 0 0 -0.785</pose>
+          </waypoint>
+          
+          <!-- Right edge (north to south) - 265 units distance needs ~130 seconds -->
+          <waypoint>
+          <time>85</time>
+          <pose>115 -50 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>100</time>
+          <pose>115 -80 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>115</time>
+          <pose>115 -110 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>130</time>
+          <pose>115 -140 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>145</time>
+          <pose>115 -170 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>160</time>
+          <pose>115 -200 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>175</time>
+          <pose>115 -230 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>190</time>
+          <pose>115 -260 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>205</time>
+          <pose>115 -290 5.1 0 0 -2.356</pose>
+          </waypoint>
+          
+          <!-- Bottom edge (east to west) - 140 units distance needs ~70 seconds -->
+          <waypoint>
+          <time>215</time>
+          <pose>100 -295 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>230</time>
+          <pose>70 -295 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>245</time>
+          <pose>40 -295 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>260</time>
+          <pose>10 -295 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>275</time>
+          <pose>-20 -295 5.1 0 0 3.927</pose>
+          </waypoint>
+          
+          <!-- Left edge (south to north) - 260 units distance needs ~130 seconds -->
+          <waypoint>
+          <time>285</time>
+          <pose>-25 -280 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>300</time>
+          <pose>-25 -250 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>315</time>
+          <pose>-25 -220 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>330</time>
+          <pose>-25 -190 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>345</time>
+          <pose>-25 -160 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>360</time>
+          <pose>-25 -130 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>375</time>
+          <pose>-25 -100 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>390</time>
+          <pose>-25 -70 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>405</time>
+          <pose>-25 -40 5.1 0 0 0.785</pose>
+          </waypoint>
+          
+          <!-- Interior zigzag pattern 1: First horizontal sweep -->
+          <waypoint>
+          <time>415</time>
+          <pose>-10 -60 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>430</time>
+          <pose>20 -60 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>445</time>
+          <pose>50 -60 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>460</time>
+          <pose>80 -60 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>475</time>
+          <pose>105 -60 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <!-- Move down and sweep back -->
+          <waypoint>
+          <time>490</time>
+          <pose>105 -90 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>505</time>
+          <pose>75 -90 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>520</time>
+          <pose>45 -90 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>535</time>
+          <pose>15 -90 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>550</time>
+          <pose>-15 -90 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <!-- Continue zigzag at -120 -->
+          <waypoint>
+          <time>565</time>
+          <pose>-15 -120 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>580</time>
+          <pose>15 -120 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>595</time>
+          <pose>45 -120 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>610</time>
+          <pose>75 -120 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>625</time>
+          <pose>105 -120 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <!-- Move down to -150 -->
+          <waypoint>
+          <time>640</time>
+          <pose>105 -150 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>655</time>
+          <pose>75 -150 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>670</time>
+          <pose>45 -150 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>685</time>
+          <pose>15 -150 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>700</time>
+          <pose>-15 -150 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <!-- Move down to -180 -->
+          <waypoint>
+          <time>715</time>
+          <pose>-15 -180 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>730</time>
+          <pose>15 -180 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>745</time>
+          <pose>45 -180 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>760</time>
+          <pose>75 -180 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>775</time>
+          <pose>105 -180 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <!-- Move down to -210 -->
+          <waypoint>
+          <time>790</time>
+          <pose>105 -210 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>805</time>
+          <pose>75 -210 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>820</time>
+          <pose>45 -210 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>835</time>
+          <pose>15 -210 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>850</time>
+          <pose>-15 -210 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <!-- Move down to -240 -->
+          <waypoint>
+          <time>865</time>
+          <pose>-15 -240 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>880</time>
+          <pose>15 -240 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>895</time>
+          <pose>45 -240 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>910</time>
+          <pose>75 -240 5.1 0 0 0</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>925</time>
+          <pose>105 -240 5.1 0 0 -1.571</pose>
+          </waypoint>
+          
+          <!-- Move down to -270 -->
+          <waypoint>
+          <time>940</time>
+          <pose>105 -270 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>955</time>
+          <pose>75 -270 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>970</time>
+          <pose>45 -270 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>985</time>
+          <pose>15 -270 5.1 0 0 3.142</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1000</time>
+          <pose>-15 -270 5.1 0 0 2.356</pose>
+          </waypoint>
+          
+          <!-- Diagonal return path from bottom to middle -->
+          <waypoint>
+          <time>1020</time>
+          <pose>5 -250 5.1 0 0 0.785</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1040</time>
+          <pose>25 -230 5.1 0 0 0.785</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1060</time>
+          <pose>45 -210 5.1 0 0 0.785</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1080</time>
+          <pose>65 -190 5.1 0 0 0.785</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1100</time>
+          <pose>85 -170 5.1 0 0 0.785</pose>
+          </waypoint>
+          
+          <!-- Cross diagonal from SE to NW -->
+          <waypoint>
+          <time>1120</time>
+          <pose>65 -150 5.1 0 0 2.356</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1140</time>
+          <pose>45 -130 5.1 0 0 2.356</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1160</time>
+          <pose>25 -110 5.1 0 0 2.356</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1180</time>
+          <pose>5 -90 5.1 0 0 2.356</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1200</time>
+          <pose>-15 -70 5.1 0 0 2.356</pose>
+          </waypoint>
+          
+          <!-- Return to start -->
+          <waypoint>
+          <time>1210</time>
+          <pose>-25 -60 5.1 0 0 1.571</pose>
+          </waypoint>
+          
+          <waypoint>
+          <time>1225</time>
+          <pose>-25 -35 5.1 0 0 0</pose>
+          </waypoint>
+      </trajectory>
+      </script>
+    </actor>
+  </world>
+</sdf>
